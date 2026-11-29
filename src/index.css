@@ -1,0 +1,103 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-arabic: "Tajawal", system-ui, -apple-system, sans-serif;
+    --font-latin: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    --font-serif: "Cormorant Garamond", Georgia, serif;
+
+    --ph-emerald: #07552e;
+    --ph-deep-forest: #0b3020;
+    --ph-forest: #123d27;
+    --ph-dark-green: #071b12;
+    --ph-gold: #d4b56a;
+    --ph-warm-gold: #b99a54;
+    --ph-cream: #f5f0e5;
+    --ph-warm-white: #fffdf7;
+    --ph-charcoal: #171717;
+    --ph-soft-gray: #858585;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-arabic);
+  }
+
+  html[lang="fr"],
+  html[lang="en"] {
+    font-family: var(--font-latin);
+  }
+
+  body {
+    background-color: #f5f0e5;
+    color: #171717;
+    overflow-x: hidden;
+    transition: background-color 250ms ease, color 250ms ease;
+  }
+
+  html.dark body {
+    background-color: #071b12;
+    color: #f5f0e5;
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.font-arabic {
+  font-family: var(--font-arabic);
+}
+
+.font-latin {
+  font-family: var(--font-latin);
+}
+
+.hero-food-mask {
+  mask-image: radial-gradient(ellipse 74% 78% at 50% 54%, black 36%, rgba(0, 0, 0, 0.72) 60%, transparent 94%);
+  -webkit-mask-image: radial-gradient(ellipse 74% 78% at 50% 54%, black 36%, rgba(0, 0, 0, 0.72) 60%, transparent 94%);
+}
+
+@keyframes phFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes phScaleReveal {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-ph-fade-up {
+  animation: phFadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-ph-scale-reveal {
+  animation: phScaleReveal 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
